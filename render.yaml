@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: roxx-thrift-marketplace
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_NAME
+        value: Roxx Thrift
+      - key: DATA_DIR
+        value: /tmp/roxx-thrift-data
+      - key: TRUST_PROXY
+        value: "true"
+      # Set this in the Render dashboard (Environment tab) to your own email,
+      # e.g. you@example.com — that account becomes the admin.
+      - key: ADMIN_EMAILS
+        sync: false

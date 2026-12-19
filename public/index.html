@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Buy and sell pre-loved clothes. Post thrift clothing listings and discover affordable fashion near you.">
+  <title>Roxx Thrift — Buy &amp; Sell Pre-loved Clothes</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="#" id="homeLink" aria-label="Home">
+        <span class="logo-mark">R</span>
+        <span id="siteName">Roxx Thrift</span>
+      </a>
+
+      <form class="search" id="searchForm">
+        <label class="sr-only" for="searchInput">Search clothes</label>
+        <input id="searchInput" type="search" placeholder="Search jackets, dresses, shoes, brands…">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+
+      <nav class="nav-actions" aria-label="Account">
+        <button class="ghost-btn" id="favouritesBtn" type="button">♡ Favourites</button>
+        <button class="ghost-btn" id="myListingsBtn" type="button">My ads</button>
+        <button class="ghost-btn hidden" id="adminBtn" type="button">🛡 Admin</button>
+        <button class="ghost-btn" id="authBtn" type="button">Login</button>
+        <button class="sell-btn" id="sellBtn" type="button"><span>+</span> Sell</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Pre-loved fashion marketplace</p>
+        <h1>Good clothes deserve a second story.</h1>
+        <p>Buy thrifted clothes from people near you, or post clothes you no longer wear and let someone else love them.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="browseBtn" type="button">Browse clothes</button>
+          <button class="secondary-btn" id="heroSellBtn" type="button">Post an ad</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-card-main">♻</div>
+        <strong>Thrift more</strong>
+        <span>Spend less. Waste less.</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap main" id="marketplace">
+    <section class="categories" aria-label="Categories">
+      <button class="category active" data-category="" type="button"><span>✦</span>All</button>
+      <button class="category" data-category="Tops" type="button"><span>👕</span>Tops</button>
+      <button class="category" data-category="Dresses" type="button"><span>👗</span>Dresses</button>
+      <button class="category" data-category="Jeans &amp; Trousers" type="button"><span>👖</span>Jeans</button>
+      <button class="category" data-category="Jackets &amp; Hoodies" type="button"><span>🧥</span>Jackets</button>
+      <button class="category" data-category="Ethnic Wear" type="button"><span>🥻</span>Ethnic</button>
+      <button class="category" data-category="Shoes" type="button"><span>👟</span>Shoes</button>
+      <button class="category" data-category="Accessories" type="button"><span>👜</span>Accessories</button>
+      <button class="category" data-category="Kids" type="button"><span>🧒</span>Kids</button>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <div>
+        <h2 id="resultsTitle">Fresh recommendations</h2>
+        <p id="resultsCount">Loading listings…</p>
+      </div>
+      <div class="filters">
+        <label>City<input id="cityFilter" type="text" placeholder="Any city"></label>
+        <label>Size<select id="sizeFilter"><option value="">All sizes</option></select></label>
+        <label>Condition<select id="conditionFilter"><option value="">Any condition</option></select></label>
+        <label>Max price
+          <select id="priceFilter">
+            <option value="">Any price</option>
+            <option value="299">Under ₹299</option>
+            <option value="499">Under ₹499</option>
+            <option value="999">Under ₹999</option>
+            <option value="1999">Under ₹1,999</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sortFilter">
+            <option value="newest">Newest first</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+          </select>
+        </label>
+        <button class="ghost-btn clear-btn" id="clearFiltersBtn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="grid" id="listingsGrid" aria-live="polite"></section>
+    <section class="empty hidden" id="emptyState">
+      <div class="empty-icon">👕</div>
+      <h3>No clothes found yet</h3>
+      <p>Try another search, or be the first person to post something here.</p>
+      <button class="primary-btn" id="emptySellBtn" type="button">Post an ad</button>
+    </section>
+
+    <section class="how">
+      <article><span>1</span><h3>Post your clothes</h3><p>Add a photo, size, condition, price and city in under a minute.</p></article>
+      <article><span>2</span><h3>Meet the buyer</h3><p>Share a phone or WhatsApp number only if you want buyers to contact you directly.</p></article>
+      <article><span>3</span><h3>Keep fashion circular</h3><p>Mark your item sold when it finds a new home.</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <strong id="footerSiteName">Roxx Thrift</strong>
+      <span>Buy and sell pre-loved clothes. Always meet safely and inspect items before paying.</span>
+    </div>
+  </footer>
+
+  <dialog id="authDialog" class="dialog">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close">×</button></form>
+    <div class="tabs" role="tablist">
+      <button id="loginTab" class="active" type="button">Login</button>
+      <button id="registerTab" type="button">Create account</button>
+    </div>
+    <form id="loginForm" class="form">
+      <h2>Welcome back</h2>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="form-error" id="loginError"></p>
+      <button class="primary-btn full" type="submit">Login</button>
+    </form>
+    <form id="registerForm" class="form hidden">
+      <h2>Create your account</h2>
+      <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="hint">Use at least 8 characters.</p>
+      <p class="form-error" id="registerError"></p>
+      <button class="primary-btn full" type="submit">Create account</button>
+    </form>
+  </dialog>
+
+  <dialog id="sellDialog" class="dialog wide">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close">×</button></form>
+    <form id="sellForm" class="form">
+      <h2>Post clothes for sale</h2>
+      <p class="hint">A clear photo and honest condition help your item sell faster.</p>
+      <label class="photo-picker">
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">
+        <span id="photoLabel">📷 Add a photo (JPG, PNG or WebP, under 3 MB)</span>
+        <img id="photoPreview" alt="" class="hidden">
+      </label>
+      <label>Title<input name="title" type="text" maxlength="90" placeholder="e.g. Black denim jacket, barely used" required></label>
+      <div class="form-grid">
+        <label>Category<select name="category" id="categorySelect" required></select></label>
+        <label>For<select name="audience" id="audienceSelect" required></select></label>
+        <label>Size<select name="size" id="sizeSelect" required></select></label>
+        <label>Condition<select name="condition" id="conditionSelect" required></select></label>
+        <label>Brand (optional)<input name="brand" type="text" maxlength="50" placeholder="e.g. Zara"></label>
+        <label>Price (₹)<input name="price" type="number" min="1" max="1000000" step="1" required></label>
+        <label>City<input name="city" type="text" maxlength="60" placeholder="e.g. Kochi" required></label>
+        <label>Area (optional)<input name="area" type="text" maxlength="60" placeholder="e.g. MG Road"></label>
+      </div>
+      <label>Description<textarea name="description" rows="4" maxlength="1200" placeholder="Mention fit, fabric, any marks, reason for selling, pickup or delivery…" required></textarea></label>
+      <label>Phone / WhatsApp (optional, shown publicly)<input name="contact" type="tel" maxlength="30" placeholder="+91 …"></label>
+      <p class="form-error" id="sellError"></p>
+      <button class="primary-btn full" type="submit">Publish ad</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="dialog wide">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close">×</button></form>
+    <div id="detailContent"></div>
+  </dialog>
+
+  <dialog id="reportDialog" class="dialog">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close">×</button></form>
+    <form id="reportForm" class="form">
+      <h2>Report this ad</h2>
+      <p class="hint">Tell the admin what is wrong — for example fake photos, scam, wrong price, or prohibited item.</p>
+      <label>Reason<textarea name="reason" rows="4" minlength="5" maxlength="500" placeholder="Why is this ad bad?" required></textarea></label>
+      <p class="form-error" id="reportError"></p>
+      <button class="danger-btn full" type="submit">Send report</button>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog" class="dialog wide">
+    <form method="dialog" class="dialog-close-row"><button aria-label="Close">×</button></form>
+    <h2 class="admin-title">🛡 Admin — reported ads</h2>
+    <p class="hint">Delete bad ads, ban sellers, or dismiss reports that are fine.</p>
+    <div id="adminContent"></div>
+  </dialog>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
