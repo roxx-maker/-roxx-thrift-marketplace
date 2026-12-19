@@ -141,6 +141,18 @@ Use:
 - Persistent volume/folder mounted for `DATA_DIR`
 - Environment variables from `.env.example`
 
+## Appear on Google Search
+
+The site already includes `public/robots.txt`, `public/sitemap.xml`, a canonical link, and social-sharing (Open Graph/Twitter) tags for https://roxx-thrift-marketplace.onrender.com/. To help Google find it faster:
+
+1. Open [Google Search Console](https://search.google.com/search-console) and sign in with your Google account.
+2. Add a property and choose **URL prefix**. Enter `https://roxx-thrift-marketplace.onrender.com/`.
+3. Verify ownership. The **HTML tag** option gives you a `<meta name="google-site-verification" ...>` tag — that tag must be added inside the `<head>` of `public/index.html`, then uploaded to GitHub so Render redeploys, before clicking Verify. (Ask Muse to add the tag for you; never share your Google password.)
+4. After verification, open **Sitemaps** in the left menu, enter `sitemap.xml`, and click **Submit**.
+5. Open **URL inspection**, paste the homepage URL, and click **Request indexing**.
+
+Google may still take some days to show the site in search results. Sharing the link with people also helps.
+
 ## Environment variables
 
 | Variable | Purpose |

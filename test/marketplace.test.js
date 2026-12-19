@@ -417,3 +417,28 @@ test('admin can ban and unban a seller', async () => {
   assert.equal(loginAgain.response.status, 200);
   sellerCookie = cookieFrom(loginAgain.response);
 });
+
+test('SEO files and homepage meta tags are served', async () => {
+  const robots = await fetch(`${BASE}/robots.txt`);
+  assert.equal(robots.status, 200);
+  assert.match(robots.headers.get('content-type'), /text\/plain/);
+  const robotsBody = await robots.text();
+  assert.match(robotsBody, /User-agent: \*/);
+  assert.match(robotsBody, /Disallow: \/api\//);
+  assert.match(robotsBody, /Sitemap: https:\/\/roxx-thrift-marketplace\.onrender\.com\/sitemap\.xml/);
+
+  const sitemap = await fetch(`${BASE}/sitemap.xml`);
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get('content-type'), /application\/xml/);
+  const sitemapBody = await sitemap.text();
+  assert.match(sitemapBody, /<urlset/);
+  assert.match(sitemapBody, /<loc>https:\/\/roxx-thrift-marketplace\.onrender\.com\/<\/loc>/);
+
+  const homepage = await fetch(BASE);
+  const html = await homepage.text();
+  assert.match(html, /rel="canonical" href="https:\/\/roxx-thrift-marketplace\.onrender\.com\/"/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:url"/);
+  assert.match(html, /name="twitter:card"/);
+  assert.match(html, /application\/ld\+json/);
+});
